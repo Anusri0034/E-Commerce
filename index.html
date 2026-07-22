@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce</title>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+<nav>
+<h2>My Shop</h2>
+<input type="text" id="search"placeholder="Search Product...">
+<div class="category">
+<button onclick="filterProduct('All')">All Things</button>
+<button onclick="filterProduct('Shoes')">Footwear</button>
+<button onclick="filterProduct('Watch')">Watch</button>
+<button onclick="filterProduct('Headphone')">Headphones</button>
+<button onclick="filterProduct('Bags')">Bags</button>
+</div>
+
+<div class="cart">
+<i class="fa-solid fa-cart-shopping"></i>
+<span id="count">0</span>
+</div>
+</nav>
+
+
+
+<div class="products" id="products">
+<div class="card" data-name="Nike Shoes"data-category="Shoes">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS0_lb6WiTbR0LWLbwlqNBCfkxmQGsD1xn0HeLQe--JzgAzdFhDVdORcPSU13L067AnXJOQfM8PK1XjsWo0LACX2mO6aV5xW7itRvXbEIeL8KGqh0vx2fSKxw">
+<h3>Nike Shoes</h3>
+<p>₹1999</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card"data-name="Smart Watch"data-category="Watch">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTsggFG4Ozcm_Z8NUCchNGSYvax_71VakVWSG5DgyJLPNdh5rAh54mMxOE3iKW4xnRv7xazwT-M8tZrLFDw4V_uTLVd_rZD4GCiAusfo7NJtJ9T-57CRB1aUA">
+<h3>Smart Watch</h3>
+<p>₹2999</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card"data-name="Boat Headphone"data-category="Headphone">
+<img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSE-0YPPmc0V5T-4QhUvblsyVD7Gcb4XSfU4VQgk9iiYz0oBnnKqlgU7gFgIa8JiJTTEeWnpNK9TjNW-A5A1FzGZ9sxvnB7ofijTvIXC3lwbfcRWDloamDf1_c">
+<h3>Boat Headphone</h3>
+<p>₹3999</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card"data-name="Adidas Shoes"data-category="Shoes">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT-tIRvjPzb4ENI-kWUVBIJLHyY4fefMYua9ShMR-kGuavn5xk_GqRQUbR0oaAXpvNmneG5hpgiB-WIWaTRxrzzM7lBc0xw">
+<h3>Adidas Shoes</h3>
+<p>₹4999</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card"data-name="Noise Watch"data-category="Watch">
+<img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSb4WIe3SzPFqq_2_w1LXFkiSn2NJxlG6AHyJhfPR8AXBZV24BN_O5oVAE8RYpujr-7s-R6RITsShuIVP1ms14IL18WN5aahF01wVxg8qo9qJKXuGpVMQoJ">
+<h3>Noise Watch</h3>
+<p>₹5999</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card" data-name="Nike Shoes"data-category="Shoes">
+<img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQGgCEb1RQmi4go9Hf1vcncoVLq5PLf25ve0fymiKod8XIl1-YSRjMv2vuesPQz0x2w5pmQbFz9ooEtoKztaadHxuuBHC-f">
+<h3>Korean Bags</h3>
+<p>₹1999</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card" data-name="Nike Shoes"data-category="Shoes">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSXYMHWXSiV0_YlXQKlnFsP9M8U8s5UPeDH_XJUPoYZcnRMZuPsWgCljHyjzGY44DzuPTQZe79KEqEP2oEzmKL86Hz1zSiXWww_eLScEVhQIBZaqtPek2C0164">
+<h3>Games</h3>
+<p>₹1999</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card" data-name="Nike Shoes"data-category="Shoes">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSh2jeRX0FrqUi3nQ9OT9ofARHRCzR6-_KhIJMx6UnftI1KrrxJLSQIj6mEnHYTc12ARNLgd1XNAkMjcCsCkTGD0Vje1sMorM67fmAwCrvMEsV4QOSv6MJ2">
+<h3>Home Things</h3>
+<p>₹499</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card" data-name="Nike Shoes"data-category="Shoes">
+<img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS2zSshQGhsQ8zoVkooLmghxEkENq2Q8neCNPQLWq5ZdbPZKrtaqVH07tE8ih_1RK5FqldPnr9jgaYc4rrTtzh7ZAfHI0Uk">
+<h3>College Bags</h3>
+<p>₹899</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+<div class="card" data-name="Nike Shoes"data-category="Shoes">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqVzz7ONbZ9F_sjtX2AFG8klhuX7_YuFzoTD-XbPmh8A&s=10">
+<h3>Jewelry</h3>
+<p>₹9999</p>
+<button onclick="addCart()">Add Cart</button>
+</div>
+
+</div>
+
+<footer>
+
+    <div class="footer-content">
+
+        <h2>MyShop</h2>
+
+        <p>Your one-stop destination for quality products at affordable prices.</p>
+
+        <p>
+            <a href="#">All Things</a> |
+            <a href="#">Shoes</a> |
+            <a href="#">Watch</a> |
+            <a href="#">Headphone</a>
+        </p>
+
+        <p>Email: support@myshop.com</p>
+
+        <p>Phone: +91 98765 43210</p>
+
+        <p> 2026 MyShop. All Rights Reserved.</p>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
